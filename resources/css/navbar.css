@@ -1,0 +1,187 @@
+/* Navbar Header */
+header {
+    height: 70px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    background: var(--bg-dark);
+    position: relative;
+    gap: 24px;
+}
+
+/* Dashboard Title (hidden on small screens) */
+header > div:first-child {
+    display: none;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 150px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 18px;
+}
+
+header small {
+    color: var(--text-secondary);
+}
+
+/* Search Bar Container */
+.search-bar-container {
+    flex: 1;
+    max-width: 600px;
+    display: flex;
+    align-items: center;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 14px;
+    gap: 10px;
+    width: 100%;
+    transition: all 0.2s ease;
+}
+
+.search-bar:hover {
+    border-color: var(--accent-red);
+    box-shadow: 0 0 0 2px rgba(255, 59, 59, 0.1);
+}
+
+.search-bar i {
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    flex: 1;
+    font-size: 13px;
+    outline: none;
+}
+
+/* Profile Menu */
+#profileMenuWrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+#profileMenuButton {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: 30px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#profileMenuButton:hover {
+    border-color: var(--accent-red);
+}
+
+.avatar-container {
+    position: relative;
+    width: 32px;
+    height: 32px;
+}
+
+.avatar-container img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.avatar-status {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    border: 2px solid var(--bg-dark);
+}
+
+#profileMenuButton span {
+    font-size: 13px;
+    font-weight: 600;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#profileMenuButton i {
+    font-size: 16px;
+}
+
+/* Profile Menu Panel */
+#profileMenuPanel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 200px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    padding: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 1000;
+}
+
+#profileMenuPanel.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#profileMenuPanel a,
+#profileMenuPanel button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+#profileMenuPanel a:hover,
+#profileMenuPanel button:hover {
+    background: rgba(255, 59, 59, 0.1);
+    color: var(--accent-red);
+}
+
+#profileMenuPanel a i,
+#profileMenuPanel button i {
+    font-size: 16px;
+}
+
+/* Logout Form */
+#profileMenuPanel form {
+    margin: 4px 0 0;
+}
