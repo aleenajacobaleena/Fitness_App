@@ -10,27 +10,18 @@ return new class extends Migration
     {
         Schema::create('user_assigned_plans', function (Blueprint $table) {
             $table->id();
-
-            $table->foreignId('user_id')
-                  ->constrained()
-                  ->cascadeOnDelete();
-
-            $table->foreignId('coach_id')
-                  ->constrained()
-                  ->cascadeOnDelete();
-
-            $table->foreignId('goal_id')
-                  ->constrained()
-                  ->cascadeOnDelete();
-
-            $table->foreignId('plan_id')
-                  ->constrained('workout_plan_masters')
-                  ->cascadeOnDelete();
-
-            $table->date('start_date');
-            $table->date('end_date')->nullable();
-
+            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('coach_id');
+            $table->unsignedBigInteger('food_plan_id')->nullable();
+            $table->unsignedBigInteger('workout_plan_id')->nullable();
+            $table->boolean('completed')->default(false);
+            $table->date('assigned_date')->nullable();
             $table->timestamps();
+
+            $table->index('user_id');
+            $table->index('coach_id');
+            $table->index('food_plan_id');
+            $table->index('workout_plan_id');
         });
     }
 

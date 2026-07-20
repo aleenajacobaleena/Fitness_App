@@ -6,20 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-   public function up()
-{
-    Schema::table('workout_masters', function (Blueprint $table) {
-        $table->dropColumn('category');
-    });
-}
+    public function up(): void
+    {
+        if (Schema::hasColumn('workout_masters', 'category')) {
+            Schema::table('workout_masters', function (Blueprint $table) {
+                $table->dropIndex(['category']);
+            });
 
-public function down()
-{
-    Schema::table('workout_masters', function (Blueprint $table) {
-        $table->string('category')->nullable();
-    });
-}
+            Schema::table('workout_masters', function (Blueprint $table) {
+                $table->dropColumn('category');
+            });
+        }
+    }
+
+    public function down(): void
+    {
+        Schema::table('workout_masters', function (Blueprint $table) {
+            $table->string('category')->nullable();
+        });
+    }
 };

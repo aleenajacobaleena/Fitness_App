@@ -24,6 +24,10 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/password/reset/{token}', function ($token) {
+    return response()->json(['token' => $token, 'message' => 'Password reset endpoint']);
+})->name('password.reset');
+
 Route::get('/', [AuthenticatedSessionController::class, 'create'])
     ->middleware('guest')
     ->name('root.login');
